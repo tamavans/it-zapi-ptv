@@ -18,6 +18,22 @@ public class ResponseContracts {
         public void setContrato(List<Contracts> contrato) {
             this.contrato = contrato;
         }
+
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("class " + this.getClass().getName() + " {\n");
+            sb.append("    contrato: ").append(toIndentedString(contrato)).append("\n");
+            sb.append("}");
+            return sb.toString();
+        }
+
+        private String toIndentedString(java.lang.Object o) {
+            if (o == null) {
+                return "null";
+            }
+            return o.toString().replace("\n", "\n    ");
+        }
     }
 
     public static class Contracts {
@@ -59,6 +75,24 @@ public class ResponseContracts {
             this.localidad = localidad;
         }
 
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("class " + this.getClass().getName() + " {\n");
+            sb.append("    tercero: ").append(toIndentedString(tercero)).append("\n");
+            sb.append("    cttprv: ").append(toIndentedString(cttprv)).append("\n");
+            sb.append("    contrato: ").append(toIndentedString(contrato)).append("\n");
+            sb.append("    localidad: ").append(toIndentedString(localidad)).append("\n");
+            sb.append("}");
+            return sb.toString();
+        }
+
+        private String toIndentedString(java.lang.Object o) {
+            if (o == null) {
+                return "null";
+            }
+            return o.toString().replace("\n", "\n    ");
+        }
     }
 
     public String getStatus() {

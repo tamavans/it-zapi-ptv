@@ -51,7 +51,8 @@ public class ZapiServiceImpl implements ZapiService {
                     if (ZapiService.STATUS_SUCCESS.equalsIgnoreCase(responseRegion.getStatus())) {
                         return Optional.of(responseRegion.getDetalle());
                     } else {
-                        throw new ZapiDataException(String.format(FORMAT_ERROR_MSG, responseRegion.getStatus(), responseRegion.getDetalle()));
+                        throw new ZapiDataException(String.format(FORMAT_ERROR_MSG, responseRegion.getStatus(),
+                                responseRegion.getTextoStatus() + " - " + responseRegion.getDetalle()));
                     }
                 }
 
@@ -79,7 +80,8 @@ public class ZapiServiceImpl implements ZapiService {
                     if (ZapiService.STATUS_SUCCESS.equalsIgnoreCase(responseContracts.getStatus())) {
                         return Optional.of(responseContracts.getDetalle());
                     } else {
-                        throw new ZapiDataException(String.format(FORMAT_ERROR_MSG, responseContracts.getStatus(), responseContracts.getDetalle()));
+                        throw new ZapiDataException(String.format(FORMAT_ERROR_MSG, responseContracts.getStatus(),
+                                responseContracts.getTextoStatus() + " - " + responseContracts.getDetalle()));
                     }
                 }
             } else {
@@ -103,7 +105,8 @@ public class ZapiServiceImpl implements ZapiService {
                     if (ZapiService.STATUS_SUCCESS.equalsIgnoreCase(responsePackages.getStatus())) {
                         return Optional.of(responsePackages.getDetalle());
                     } else {
-                        throw new ZapiDataException(String.format(FORMAT_ERROR_MSG, responsePackages.getStatus(), responsePackages.getDetalle()));
+                        throw new ZapiDataException(String.format(FORMAT_ERROR_MSG, responsePackages.getStatus(),
+                                responsePackages.getTextoStatus() + " - " + responsePackages.getDetalle()));
                     }
                 }
             } else {

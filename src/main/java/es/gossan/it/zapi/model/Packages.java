@@ -17,6 +17,22 @@ public class Packages {
         public void setPaquetes(List<PackageDetail> paquetes) {
             this.paquetes = paquetes;
         }
+
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("class " + this.getClass().getName() + " {\n");
+            sb.append("    paquetes: ").append(toIndentedString(paquetes)).append("\n");
+            sb.append("}");
+            return sb.toString();
+        }
+
+        private String toIndentedString(java.lang.Object o) {
+            if (o == null) {
+                return "null";
+            }
+            return o.toString().replace("\n", "\n    ");
+        }
     }
 
     public static class PackageDetail {
@@ -46,6 +62,24 @@ public class Packages {
 
         public void setDescripcion(String descripcion) {
             this.descripcion = descripcion;
+        }
+
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("class " + this.getClass().getName() + " {\n");
+            sb.append("    tipo: ").append(toIndentedString(tipo)).append("\n");
+            sb.append("    codigo: ").append(toIndentedString(codigo)).append("\n");
+            sb.append("    descripcion: ").append(toIndentedString(descripcion)).append("\n");
+            sb.append("}");
+            return sb.toString();
+        }
+
+        private String toIndentedString(java.lang.Object o) {
+            if (o == null) {
+                return "null";
+            }
+            return o.toString().replace("\n", "\n    ");
         }
     }
 

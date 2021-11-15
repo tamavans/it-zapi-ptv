@@ -18,6 +18,22 @@ public class ResponseRegion {
         public void setRegiones(List<Region> regiones) {
             this.regiones = regiones;
         }
+
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("class " + this.getClass().getName() + " {\n");
+            sb.append("    regiones: ").append(toIndentedString(regiones)).append("\n");
+            sb.append("}");
+            return sb.toString();
+        }
+
+        private String toIndentedString(java.lang.Object o) {
+            if (o == null) {
+                return "null";
+            }
+            return o.toString().replace("\n", "\n    ");
+        }
     }
 
     public static class Region {
@@ -47,6 +63,24 @@ public class ResponseRegion {
 
         public void setName(String name) {
             this.name = name;
+        }
+
+        @Override
+        public String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("class " + this.getClass().getName() + " {\n");
+            sb.append("    referencia: ").append(toIndentedString(referencia)).append("\n");
+            sb.append("    region: ").append(toIndentedString(region)).append("\n");
+            sb.append("    name: ").append(toIndentedString(name)).append("\n");
+            sb.append("}");
+            return sb.toString();
+        }
+
+        private String toIndentedString(java.lang.Object o) {
+            if (o == null) {
+                return "null";
+            }
+            return o.toString().replace("\n", "\n    ");
         }
     }
 
