@@ -2,11 +2,16 @@ package es.gossan.it.zapi;
 
 import java.util.concurrent.TimeUnit;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.squareup.okhttp.OkHttpClient;
 import com.squareup.okhttp.logging.HttpLoggingInterceptor;
 import com.squareup.okhttp.logging.HttpLoggingInterceptor.Level;
 
 public class ConfigureOkHttp {
+
+    private static final Logger LOGGER = LogManager.getLogger(ConfigureOkHttp.class);
 
     public static OkHttpClient defaultConfigure() {
         return new OkHttpClient();
@@ -22,7 +27,7 @@ public class ConfigureOkHttp {
     }
 
     private static void setDebugging(OkHttpClient httpClient) {
-        HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
+        HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor(LOGGER::info);
         loggingInterceptor.setLevel(Level.BODY);
         httpClient.interceptors().add(loggingInterceptor);
     }
